@@ -1,0 +1,14 @@
+# Snakemake state & pipeline outputs
+.snakemake/
+FinalOUT/
+
+# External tools and reference databases (not bundled)
+annovar/
+ClassifyCNV/
+ClassifyCNV_results/
+humandb/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
