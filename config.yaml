@@ -1,10 +1,30 @@
 # config.yaml
 # Paths are relative to the repository root so the workflow is portable.
 # External tools (ANNOVAR, ClassifyCNV) are not bundled here — see README.md.
+
 genome_build: "hg19"
-input_vcf: "input/TEST-1_CNV1.cnv.vcf"
 output_dir: "FinalOUT"
+threads: 6
+
+# Map each sample name to its input CNV VCF path.
+# Add additional entries to annotate multiple samples in a single run.
+samples:
+  TEST-1_CNV1: "input/TEST-1_CNV1.cnv.vcf"
+
+# External tool paths (not bundled)
 classifycnv_script: "ClassifyCNV/ClassifyCNV.py"
 annovar_dir: "annovar"
-merge_script: "merge.py"
+annovar_humandb: "humandb"
+
+# ANNOVAR annotation databases and operations.
+# Gene-based (g) and region-based (r) annotations are suited to CNV intervals.
+# To include additional databases (e.g. a versioned ClinVar DB), append them in matching order.
+annovar_protocol: "refGene,cytoBand"
+annovar_operation: "g,r"
+
+# Pipeline helper scripts
 bed_script: "vcf2bed.py"
+merge_script: "merge.py"
+
+# Merge join strategy: "outer" (keep all variants from both tools), "left" (ClassifyCNV base), or "inner"
+merge_how: "outer"
