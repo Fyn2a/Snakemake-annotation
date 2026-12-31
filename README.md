@@ -3,8 +3,8 @@
 A [Snakemake](https://snakemake.readthedocs.io/) workflow that annotates copy-number
 variants (CNVs) from one or more VCF files by combining two independent annotations:
 
-- **ClassifyCNV** — 2019 ACMG clinical pathogenicity classification and dosage-sensitivity scoring.
-- **ANNOVAR** — gene- and region-based interval annotation (e.g., `refGene`, `cytoBand`).
+- **ClassifyCNV** 2019 ACMG clinical pathogenicity classification and dosage-sensitivity scoring.
+- **ANNOVAR** gene and region-based interval annotation (e.g., `refGene`, `cytoBand`).
 
 Both outputs are aligned on normalized chromosome names and 1-based start/end coordinates
 into `FinalOUT/<sample>/final_results.csv`.
